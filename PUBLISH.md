@@ -1,83 +1,67 @@
 # Публикация — бесплатно
 
-Два уровня, оба без денег:
+Сайт живёт: **https://woody07102003-spec.github.io/**
 
-1. **GitHub Pages** — сайт живёт по адресу `https://woody07102003-spec.github.io/`.
-   Хостинг бесплатный, HTTPS бесплатный, лимиты щедрые (1 ГБ, 100 ГБ трафика в месяц).
-2. **Домен** — бесплатный `sallyface.is-a.dev` через сервис is-a.dev (для разработчиков,
-   выдаётся через pull request на GitHub). Карта не нужна. Проверено 2026-12-13: имя свободно.
+## Как устроено
 
-Пока не сделан шаг 1, шаг 2 бессмысленен — домен должен указывать на работающий сайт.
+| Что | Где |
+|---|---|
+| Репозиторий | `woody07102003-spec/woody07102003-spec.github.io` (публичный) |
+| Хостинг | GitHub Pages, HTTPS принудительно |
+| Сборка | GitHub Actions: `.github/workflows/pages.yml` |
+| Обновление | `git push` в `main` → Actions пересобирает и выкладывает |
 
----
+Кода сборки нет: workflow пакует содержимое репозитория и отдаёт его Pages.
 
-## Шаг 1. Репозиторий (клики твои, ~1 минута)
+## Почему через Actions, а не «Deploy from a branch»
 
-Без токена GitHub я не могу создать репозиторий сам — нужен ты. Дальше всё делаю я.
+Встроенный (легаси) сборщик Pages на этом репозитории падал: `Page build failed`,
+длительность 0 с. Переключение на `build_type: workflow` (Actions + `actions/deploy-pages`)
+решило вопрос. Возвращаться к ветке стоит только если легаси-сборка перестала падать —
+иначе сайт замрёт на прошлой версии.
 
-1. Открой https://github.com/new
-2. **Repository name:** `woody07102003-spec.github.io` — именно так, это даёт короткий адрес
-   без `/site/` в конце.
-3. **Public** (для бесплатных Pages обязательно). README, .gitignore, лицензию — **не добавлять**,
-   иначе первый push упрётся в конфликт истории.
-4. Create repository.
+## Грабли, на которые уже наступили
 
-Затем подключи тот же ключ, что у `learning`:
+1. **Висит `in_progress` / «errored».** Пока деплой не завершён, следующий падает с
+   `deployment request failed ... due to in progress deployment`. Ждать или отменять
+   старый запуск: `gh run cancel <id>`.
+2. **404 после зелёной галочки.** GitHub пишет «Your site is live», а по URL ещё 404 —
+   распространение по CDN, у нас заняло ~10 минут. Проверять с `Cache-Control: no-cache`
+   и не пересобирать раньше времени.
+3. **Пустой репозиторий.** Галочка «Add a README» ломает первый push (несвязанные истории).
+4. **Опечатка в имени репозитория.** Было создано `woody07102003-spac.github.io` вместо
+   `...-spec...` — как главный сайт аккаунта такой репозиторий не работает. Имя сверять
+   по буквам; переименование — Settings → General или `gh api -X PATCH`.
+5. **Private по ошибке.** `gh api -X POST ... -f private=false` создаёт приватный репозиторий
+   (значение уходит строкой). Нужен `-F private=false`; на приватном Pages бесплатного
+   плана не включается.
 
-5. В новом репозитории: **Settings → Deploy keys → Add deploy key**
-6. Title: `home-pc`, Key: содержимое файла `~/.ssh/id_ed25519_github.pub`
-   (показать: `cat ~/.ssh/id_ed25519_github.pub`), галочка **Allow write access** → Add key.
+## Доступ с этой машины
 
-Скажи «готово» — я выполню:
+GitHub CLI: `~/.local/bin/gh`, авторизован под `woody07102003-spec` (device flow,
+права `repo` + `workflow`). `gh auth setup-git` прописал credential helper, поэтому
+`git push` по HTTPS ходит без пароля — через прокси `127.0.0.1:8118`.
 
 ```bash
-git remote add origin git@github.com:woody07102003-spec.github.io.git
-git push -u origin main
+export HTTPS_PROXY=http://127.0.0.1:8118
+export PATH=$HOME/.local/bin:$PATH
+gh run list --repo woody07102003-spec/woody07102003-spec.github.io --limit 3
 ```
 
-и проверю, что ветка `main` и файлы на месте.
+Deploy key `home-pc` этому репозиторию не нужен — доступ по токену CLI.
 
-## Шаг 2. Включить Pages (2 клика)
+## Что осталось — бесплатный домен
 
-**Settings → Pages → Source: Deploy from a branch → Branch: `main`, папка `/ (root)` → Save.**
+`sallyface.is-a.dev` через is-a.dev (карта не нужна). Заявку подаёт человек, не генератор
+текста — так просит сам сервис:
 
-Через 1–2 минуты сайт откроется: `https://woody07102003-spec.github.io/`.
-Проверить оттуда я могу сам — `curl` по адресу и `dig` по DNS.
+1. Гайд: https://docs.is-a.dev/guides/github-pages/
+2. Формат: https://docs.is-a.dev/domain-structure/
+3. Форк `is-a-dev/register` → `domains/sallyface.json` с `CNAME` на
+   `woody07102003-spec.github.io` → pull request.
+4. После merge: Settings → Pages → Custom domain = `sallyface.is-a.dev` + Enforce HTTPS.
 
-## Шаг 3. Бесплатный домен `sallyface.is-a.dev`
+Тогда я добавлю в репозиторий `CNAME` и обновлю `canonical`/`og:url` на новый адрес.
 
-Сервис просит, чтобы заявку оформлял человек, а не сгенерированный текст — поэтому файл
-пишешь ты, я подсказываю и проверяю результат.
-
-1. Гайд под GitHub Pages: https://docs.is-a.dev/guides/github-pages/
-2. Формат файла: https://docs.is-a.dev/domain-structure/
-3. Коротко: форк репозитория `is-a-dev/register`, в папке `domains/` создать
-   `sallyface.json` вида
-
-   ```json
-   {
-     "owner": { "username": "woody07102003-spec" },
-     "records": { "CNAME": "woody07102003-spec.github.io" }
-   }
-   ```
-
-   и открыть pull request. Ревью обычно занимает от часов до пары дней.
-4. После merge: **Settings → Pages → Custom domain** = `sallyface.is-a.dev`,
-   галочка **Enforce HTTPS**.
-5. Позже можно пройти верификацию домена в настройках профиля GitHub (гайд это описывает) —
-   она защищает домен от угона другим аккаунтом.
-
-Когда домен заработает, я добавлю в репозиторий `CNAME`, `og:url` и `rel="canonical"`,
-чтобы ссылки в мессенджерах показывали правильный адрес.
-
-## Если is-a.dev не подойдёт
-
-Бесплатные имена выдают ещё DigitalPlat (`sallyface.dpdns.org`, `sallyface.us.kg` —
-регистрация по аккаунту, свой DNS) — проверено 2026-12-13, NXDOMAIN, то есть свободны.
-Выглядит менее презентабельно, зато без ревью.
-
-## Что уже готово в репозитории
-
-- `.nojekyll` — Pages отдаёт файлы как есть, без обработки Jekyll.
-- Все ссылки относительные, картинок и внешних шрифтов нет — подпапка и корень работают одинаково.
-- `index.html` открывается и с диска, и по HTTP.
+Запасной вариант без ревью — DigitalPlat (`sallyface.dpdns.org`, `sallyface.us.kg`),
+имя свободно, но выглядит скромнее.

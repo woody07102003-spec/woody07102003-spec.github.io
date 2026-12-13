@@ -37,7 +37,6 @@ site/
 - [x] структура и тексты
 - [x] адаптив и клавиатурная навигация
 - [x] контакты — только GitHub (2026-12-13)
-- [x] публикация: план бесплатный (`PUBLISH.md`)
-- [ ] репозиторий `woody07102003-spec.github.io` + deploy key — за Ваней
-- [ ] Pages включить, проверить адрес — за мной
-- [ ] домен `sallyface.is-a.dev` — по желанию, через PR
+- [x] опубликовано: https://woody07102003-spec.github.io/
+- [x] сборка через Actions (`.github/workflows/pages.yml`), HTTPS
+- [ ] домен `sallyface.is-a.dev` — заявка через PR (по желанию)
