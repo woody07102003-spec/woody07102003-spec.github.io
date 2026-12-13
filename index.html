@@ -4,34 +4,70 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SallyFace — личный сайт</title>
+  <meta name="description" content="Ваня, он же SallyFace. Собираю свою станцию на Linux и учусь всему, что для этого нужно. Здесь — что уже сделано и что понял по дороге.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SallyFace — личный сайт">
+  <meta property="og:description" content="Собираю свою станцию на Linux и учусь всему, что для этого нужно: от разметки дисков до git и вёрстки.">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b8cff'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='19' font-weight='700' text-anchor='middle' fill='%230b0e14'%3ES%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <header class="hero">
+  <a class="skip" href="#main">К содержимому</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">SallyFace</a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#about">О себе</a>
+        <a href="#now">Сейчас</a>
+        <a href="#projects">Проекты</a>
+        <a href="#notes">Журнал</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <header class="hero" id="top">
     <div class="wrap">
-      <p class="eyebrow">личная страница</p>
+      <p class="eyebrow">личный сайт</p>
       <h1>SallyFace</h1>
       <p class="lead">
-        Здесь будет мой сайт: о себе, проекты, заметки.
-        Пока это стартовая заготовка — дальше наполняем.
+        Ваня. Собираю свою станцию на Linux и учусь всему, что для этого нужно — от разметки
+        дисков до git и вот этой страницы. Здесь то, что уже сделано, и то, что понял по дороге.
       </p>
       <div class="actions">
         <a class="btn" href="#projects">Проекты</a>
-        <a class="btn ghost" href="#about">О себе</a>
+        <a class="btn ghost" href="#notes">Журнал</a>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section id="about" class="wrap section">
       <h2>О себе</h2>
       <p>
-        Пара абзацев о том, кто я и чем занимаюсь. Этот текст заменим на настоящий.
+        Меня зовут Ваня, в сети — SallyFace. Я не профессиональный разработчик: учусь сам,
+        на своей машине, и записываю каждый шаг, чтобы через месяц не вспоминать заново.
       </p>
+      <p>
+        Начинал с разбора системы по частям — диски и их здоровье, память, сервисы, бэкапы, —
+        а дальше дошёл до git и до этой страницы. Сайт собран на чистом HTML и CSS, без
+        сборщиков и фреймворков: так видно, как всё устроено, и нечего обновлять.
+      </p>
+      <p>
+        Мне важнее понимать причину, чем получить результат. Поэтому у каждого решения
+        в журнале есть объяснение — почему так, а не иначе, и что будет, если сделать иначе.
+      </p>
+    </section>
+
+    <section id="now" class="wrap section">
+      <h2>Сейчас</h2>
       <ul class="facts">
-        <li>Город: <strong>—</strong></li>
-        <li>Занятие: <strong>—</strong></li>
-        <li>Интересы: <strong>—</strong></li>
+        <li><span class="k">Учусь</span><span class="v">администрированию Linux, git, вёрстке</span></li>
+        <li><span class="k">Инструменты</span><span class="v">bash, git, HTML/CSS, немного Python</span></li>
+        <li><span class="k">Станция</span><span class="v">Ubuntu 24.04, два SSD, бэкапы по расписанию</span></li>
+        <li><span class="k">Подход</span><span class="v">маленькие законченные вещи вместо больших незаконченных</span></li>
       </ul>
     </section>
 
@@ -40,17 +76,56 @@
       <div class="cards">
         <article class="card">
           <h3>learning</h3>
-          <p>Журнал настройки системы: что сделано, почему и что дальше.</p>
+          <p>
+            Журнал настройки рабочей станции: диски и их ресурс, чистка системы, git, прокси.
+            Что сделано, почему и что осталось.
+          </p>
+          <p class="tags"><span>Linux</span><span>документация</span></p>
         </article>
         <article class="card">
           <h3>site</h3>
-          <p>Эта страница. Статический сайт без зависимостей.</p>
+          <p>
+            Эта страница. Один HTML-файл и один CSS, без сборки и зависимостей.
+          </p>
+          <p class="tags"><span>HTML</span><span>CSS</span></p>
         </article>
-        <article class="card muted">
-          <h3>место для следующего</h3>
-          <p>Карточка-заглушка: заменим, когда появится новый проект.</p>
+        <article class="card empty">
+          <h3>следующий</h3>
+          <p>Сюда попадёт то, что делаю сейчас. Пустая карточка честнее выдуманного проекта.</p>
         </article>
       </div>
+    </section>
+
+    <section id="notes" class="wrap section">
+      <h2>Журнал</h2>
+      <ol class="entries">
+        <li>
+          <time datetime="2026-12-13">2026-12-13</time>
+          <span class="entry-title">Настройка станции: диски, чистка, git</span>
+          <span class="entry-text">
+            Проверил оба SSD через SMART, убрал лишнее — 36 ГБ освободилось. Настроил git
+            и прокси для GitHub, повесил ночной бэкап проектов.
+          </span>
+        </li>
+      </ol>
+      <p class="note-small">
+        Полные записи лежат в репозитории <code>learning</code>. Публичная версия появится
+        здесь, когда соберу их из markdown.
+      </p>
+    </section>
+
+    <section id="contact" class="wrap section">
+      <h2>Контакты</h2>
+      <ul class="contacts">
+        <li>
+          <span class="k">GitHub</span>
+          <a href="https://github.com/woody07102003-spec" rel="me noopener">woody07102003-spec</a>
+        </li>
+        <li>
+          <span class="k">Связь</span>
+          <span class="v">Telegram или почта — добавлю, как решу, что показывать публично.</span>
+        </li>
+      </ul>
     </section>
   </main>
 
